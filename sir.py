@@ -32,13 +32,26 @@ def simulate():
 
 def main():
     t, (s, i, r) = simulate()
+    r_naught = BETA / GAMMA
+    peak = np.argmax(i)
+    peak_day, peak_infected = t[peak], i[peak]
+
     plt.figure(figsize=(8, 5))
     plt.plot(t, s, label="Susceptible")
     plt.plot(t, i, label="Infected")
     plt.plot(t, r, label="Recovered")
+    plt.axvline(peak_day, color="gray", linestyle="--", linewidth=1)
+    plt.annotate(
+        f"Peak: day {peak_day:.0f}\n{peak_infected:.0f} infected",
+        xy=(peak_day, peak_infected),
+        xytext=(6, 0),
+        textcoords="offset points",
+        va="center",
+        fontsize=9,
+    )
     plt.xlabel("Days")
     plt.ylabel("People")
-    plt.title("SIR epidemic model")
+    plt.title(f"SIR epidemic model ($R_0$ = {r_naught:.1f})")
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()
