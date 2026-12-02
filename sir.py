@@ -14,14 +14,14 @@ DAYS = 160
 STEPS_PER_DAY = 10
 
 
-def simulate():
+def simulate(beta=BETA, gamma=GAMMA):
     dt = 1 / STEPS_PER_DAY
     steps = DAYS * STEPS_PER_DAY
     s, i, r = float(S0), float(I0), float(R0)
     out = [(s, i, r)]
     for _ in range(steps):
-        new_inf = BETA * s * i / N * dt
-        new_rec = GAMMA * i * dt
+        new_inf = beta * s * i / N * dt
+        new_rec = gamma * i * dt
         s -= new_inf
         i += new_inf - new_rec
         r += new_rec

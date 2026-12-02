@@ -16,3 +16,12 @@ Run locally:
 pip install -r requirements.txt
 python sir.py
 ```
+
+Tests check that the three groups always add up to the population, that no
+group goes negative, and that the infection dies out when R0 is below 1. They
+run on GitHub on every push and pull request. Run them locally:
+
+```
+pip install pytest
+python -m pytest -v
+```
