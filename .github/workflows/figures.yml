@@ -24,14 +24,14 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Generate figure
-        run: python sir.py
+      - name: Generate animation
+        run: python animate_sir.py
 
       - name: Publish to figures branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp sir.png "$RUNNER_TEMP/sir.png"
+          cp sir.gif "$RUNNER_TEMP/sir.gif"
           if git ls-remote --exit-code --heads origin refs/heads/figures >/dev/null; then
             git fetch origin refs/heads/figures:refs/remotes/origin/figures
             git checkout -f -B figures refs/remotes/origin/figures
@@ -39,8 +39,8 @@ jobs:
             git checkout --orphan figures
             git rm -rf --quiet .
           fi
-          cp "$RUNNER_TEMP/sir.png" sir.png
-          git add sir.png
+          cp "$RUNNER_TEMP/sir.gif" sir.gif
+          git add -f sir.gif
           if git diff --cached --quiet; then
             echo "Figure unchanged"
           else
