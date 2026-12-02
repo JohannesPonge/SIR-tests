@@ -24,7 +24,7 @@ def simulate(beta=BETA, gamma=GAMMA):
         new_rec = gamma * i * dt
         s -= new_inf
         i += new_inf - new_rec
-        r += new_rec
+        r += new_rec * dt
         out.append((s, i, r))
     t = np.linspace(0, DAYS, steps + 1)
     return t, np.array(out).T
