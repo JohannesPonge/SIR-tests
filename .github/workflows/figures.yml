@@ -32,9 +32,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp sir.png "$RUNNER_TEMP/sir.png"
-          if git ls-remote --exit-code --heads origin figures >/dev/null; then
-            git fetch origin figures
-            git checkout -f -B figures origin/figures
+          if git ls-remote --exit-code --heads origin refs/heads/figures >/dev/null; then
+            git fetch origin refs/heads/figures:refs/remotes/origin/figures
+            git checkout -f -B figures refs/remotes/origin/figures
           else
             git checkout --orphan figures
             git rm -rf --quiet .
